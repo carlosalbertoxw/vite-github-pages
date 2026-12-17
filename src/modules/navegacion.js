@@ -15,9 +15,7 @@ export function iniciarNavegacion() {
   boton.addEventListener('click', () => {
     const abierta = nav.classList.toggle('es-abierta')
     boton.setAttribute('aria-expanded', String(abierta))
-    boton.querySelector('.visualmente-oculto').textContent = abierta
-      ? 'Cerrar menú'
-      : 'Abrir menú'
+    boton.querySelector('.visualmente-oculto').textContent = abierta ? 'Cerrar menú' : 'Abrir menú'
   })
 
   // Cerrar al navegar a un ancla de la misma página.

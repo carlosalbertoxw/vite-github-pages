@@ -3,16 +3,15 @@ name: Deploy a GitHub Pages
 on:
   push:
     branches: [main]
-  # En los pull requests solo se construye, para detectar fallos antes de mergear
+  # En los pull requests solo se valida, sin desplegar.
   pull_request:
-  # Permite lanzarlo a mano desde la pestaña Actions
+  # Permite lanzarlo a mano desde la pestaña Actions. Tambien lo usa el job
+  # "dependabot" para desplegar despues de fusionar.
   workflow_dispatch:
 
-# Permisos que necesita el despliegue oficial de Pages
+# Por defecto el token solo lee; cada job pide lo que necesita.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Un solo despliegue a la vez; no cancela el que ya esta corriendo
 concurrency:
@@ -20,6 +19,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Lint, formato, pruebas unitarias, build y pruebas E2E sobre el build.
+  # Es el check obligatorio de main: si no pasa, no se fusiona ningun PR.
   build:
     runs-on: ubuntu-latest
     steps:
@@ -31,9 +32,14 @@ jobs:
           cache: npm
 
       - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
       - run: npm run build
 
-      - uses: actions/configure-pages@v6
+      - name: Instalar Chromium para las pruebas E2E
+        run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:e2e
 
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -43,9 +49,46 @@ jobs:
     if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Fusiona los PR de Dependabot con actualizaciones de parche o menores de npm en
+  # cuanto "build" pasa. Las versiones mayores se quedan abiertas para revisarlas a
+  # mano. Usa GITHUB_TOKEN con permisos explicitos en el job: el token por defecto
+  # de estos repos solo lee, y Dependabot no tiene acceso a los secretos de Actions.
+  dependabot:
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - id: metadata
+        uses: dependabot/fetch-metadata@v3
+
+      - name: Fusionar y desplegar
+        # Solo dependencias de npm: un PR que toca .github/workflows (las
+        # actualizaciones de Actions) no se puede fusionar con GITHUB_TOKEN,
+        # porque nunca tiene el permiso "workflows". Esas se revisan a mano.
+        if: >-
+          steps.metadata.outputs.package-ecosystem == 'npm_and_yarn' &&
+          (steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+          steps.metadata.outputs.update-type == 'version-update:semver-minor')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh pr merge --squash "$PR_URL"
+          # Un merge hecho con GITHUB_TOKEN no dispara el workflow de push, asi
+          # que el despliegue de main se lanza a mano.
+          gh workflow run deploy.yml --ref main --repo "$REPO"

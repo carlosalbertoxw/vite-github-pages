@@ -3,16 +3,29 @@
 // GitHub Pages es hosting estatico: no hay backend que reciba el envio. Este
 // modulo valida en el navegador y confirma en pantalla, a modo de demostración.
 // Para recibir los mensajes de verdad, pon un `action` a un servicio externo
-// (Formspree, Basin, Getform...) y borra el `evento.preventDefault()` de abajo.
+// (Formspree, Basin, Getform...) y añade su dominio a form-action en la CSP
+// (plugins/csp.js). Luego borra el `evento.preventDefault()` de abajo y el
+// console.info, que muestra datos personales.
 
 const MENSAJES = {
   nombre: 'Escribe tu nombre.',
-  email: 'Escribe un correo valido.',
+  email: 'Escribe un correo válido.',
   mensaje: 'Cuéntanos brevemente qué quieres medir.',
   privacidad: 'Necesitamos tu consentimiento para responderte.',
 }
 
-const esEmailValido = (valor) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor)
+export const esEmailValido = (valor) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor)
+
+// Primera palabra del nombre, para el saludo: '  Ana López' -> 'Ana'.
+export const primerNombre = (nombre) => String(nombre).trim().split(/\s+/)[0]
+
+// Reglas de cada campo, sin tocar el DOM: la casilla debe estar marcada, el
+// correo tener formato valido y el resto no puede quedar en blanco.
+export function esCampoValido({ name, type, value, checked }) {
+  if (type === 'checkbox') return checked
+  if (name === 'email') return esEmailValido(value.trim())
+  return value.trim().length > 0
+}
 
 export function iniciarFormulario() {
   const formulario = document.querySelector('[data-formulario]')
@@ -29,13 +42,7 @@ export function iniciarFormulario() {
   const validar = (campo) => {
     if (!(campo.name in MENSAJES)) return true
 
-    const valido =
-      campo.type === 'checkbox'
-        ? campo.checked
-        : campo.name === 'email'
-          ? esEmailValido(campo.value.trim())
-          : campo.value.trim().length > 0
-
+    const valido = esCampoValido(campo)
     mostrarError(campo, valido ? '' : MENSAJES[campo.name])
     return valido
   }
@@ -61,7 +68,7 @@ export function iniciarFormulario() {
     const datos = Object.fromEntries(new FormData(formulario))
     console.info('Datos del formulario (demo, no se envían):', datos)
 
-    aviso.textContent = `Gracias, ${datos.nombre.split(' ')[0]}. Es una demo, así que el mensaje no se ha enviado a ningún sitio.`
+    aviso.textContent = `Gracias, ${primerNombre(datos.nombre)}. Es una demo, así que el mensaje no se ha enviado a ningún sitio.`
     formulario.reset()
   })
 }

@@ -1,4 +1,4 @@
-# Propone actualizaciones una vez al mes, agrupadas en un solo PR por ecosistema.
+# Propone actualizaciones una vez al mes.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -7,13 +7,17 @@ updates:
       interval: monthly
     groups:
       actions:
-        patterns: ["*"]
+        patterns: ['*']
 
   # "npm" cubre tambien proyectos con pnpm.
+  # Los parches y menores llegan juntos en un PR que se fusiona solo si el CI pasa
+  # (job "dependabot" del workflow). Cada version mayor llega en su propio PR para
+  # revisarla a mano.
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: monthly
     groups:
       dependencias:
-        patterns: ["*"]
+        patterns: ['*']
+        update-types: [minor, patch]

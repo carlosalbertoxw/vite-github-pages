@@ -1,15 +1,19 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- include: head -->
     <title>Precios — Cauce</title>
     <meta
       name="description"
       content="Tres planes con precio público y comparativa detallada. Cifras ficticias de demostración."
     />
-    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="canonical" href="{{url}}" />
+    <meta property="og:title" content="Precios — Cauce" />
+    <meta
+      property="og:description"
+      content="Tres planes con precio público y comparativa detallada. Cifras ficticias de demostración."
+    />
+    <meta property="og:url" content="{{url}}" />
   </head>
   <body>
     <!-- include: header -->
@@ -20,8 +24,8 @@
           <p class="antetitulo">Precios</p>
           <h1>Precio público, sin llamada previa</h1>
           <p class="entradilla">
-            Todos los planes incluyen paneles ilimitados y actualizaciones. Cifras ficticias,
-            solo para la demo.
+            Todos los planes incluyen paneles ilimitados y actualizaciones. Cifras ficticias, solo
+            para la demo.
           </p>
 
           <div class="conmutador" role="group" aria-label="Periodo de facturación">
@@ -42,11 +46,14 @@
               <h2 class="plan__nombre">Inicio</h2>
               <p class="plan__descripcion">Para un equipo que empieza a medir en serio.</p>
               <p class="plan__precio">
-                <span class="plan__moneda">€</span><span data-precio data-mensual="290" data-anual="232">290</span>
+                <span class="plan__moneda">€</span
+                ><span data-precio data-mensual="290" data-anual="232">290</span>
                 <span class="plan__periodo">/ mes</span>
               </p>
               <p class="plan__nota" data-nota-periodo>Facturado mensualmente</p>
-              <a class="boton boton--fantasma boton--bloque" href="{{base}}contacto.html">Empezar prueba</a>
+              <a class="boton boton--fantasma boton--bloque" href="{{base}}contacto.html"
+                >Empezar prueba</a
+              >
               <ul class="lista-marcas">
                 <li>Hasta 10 usuarios</li>
                 <li>5 conectores</li>
@@ -61,11 +68,14 @@
               <h2 class="plan__nombre">Equipo</h2>
               <p class="plan__descripcion">Cuando varias áreas dependen de los mismos números.</p>
               <p class="plan__precio">
-                <span class="plan__moneda">€</span><span data-precio data-mensual="740" data-anual="592">740</span>
+                <span class="plan__moneda">€</span
+                ><span data-precio data-mensual="740" data-anual="592">740</span>
                 <span class="plan__periodo">/ mes</span>
               </p>
               <p class="plan__nota" data-nota-periodo>Facturado mensualmente</p>
-              <a class="boton boton--primario boton--bloque" href="{{base}}contacto.html">Pedir una demo</a>
+              <a class="boton boton--primario boton--bloque" href="{{base}}contacto.html"
+                >Pedir una demo</a
+              >
               <ul class="lista-marcas">
                 <li>Hasta 50 usuarios</li>
                 <li>20 conectores</li>
@@ -81,7 +91,9 @@
               <p class="plan__descripcion">Varias sedes, auditoría y requisitos propios.</p>
               <p class="plan__precio plan__precio--texto">A medida</p>
               <p class="plan__nota">Contrato anual</p>
-              <a class="boton boton--fantasma boton--bloque" href="{{base}}contacto.html">Hablar con ventas</a>
+              <a class="boton boton--fantasma boton--bloque" href="{{base}}contacto.html"
+                >Hablar con ventas</a
+              >
               <ul class="lista-marcas">
                 <li>Usuarios ilimitados</li>
                 <li>Conectores a medida</li>

@@ -17,3 +17,7 @@ Thumbs.db
 
 # herramientas locales
 .claude/
+
+# pruebas
+test-results/
+playwright-report/

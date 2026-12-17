@@ -1,15 +1,22 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- include: head -->
     <title>Cauce — Analítica operativa para equipos que deciden a diario</title>
     <meta
       name="description"
       content="Cauce conecta tus fuentes de datos y entrega métricas de operación listas para usar. Sitio de demostración con contenido ficticio."
     />
-    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="canonical" href="{{url}}" />
+    <meta
+      property="og:title"
+      content="Cauce — Analítica operativa para equipos que deciden a diario"
+    />
+    <meta
+      property="og:description"
+      content="Cauce conecta tus fuentes de datos y entrega métricas de operación listas para usar. Sitio de demostración con contenido ficticio."
+    />
+    <meta property="og:url" content="{{url}}" />
   </head>
   <body>
     <!-- include: header -->
@@ -17,7 +24,7 @@
     <main id="contenido">
       <section class="hero">
         <div class="contenedor hero__interior">
-          <div class="hero__texto" data-revelar>
+          <div class="hero__texto">
             <p class="antetitulo">Plataforma de analítica operativa</p>
             <h1>Tus datos dejan de vivir en hojas de cálculo.</h1>
             <p class="entradilla">
@@ -31,7 +38,7 @@
             <p class="hero__nota">Sin tarjeta. Prueba de 14 días con tus propios datos.</p>
           </div>
 
-          <div class="hero__visual" data-revelar aria-hidden="true">
+          <div class="hero__visual" aria-hidden="true">
             <div class="panel">
               <div class="panel__barra">
                 <span></span><span></span><span></span>
@@ -53,18 +60,16 @@
                   </div>
                 </div>
                 <div class="grafico">
-                  <div class="grafico__barra" style="--altura: 42%"></div>
-                  <div class="grafico__barra" style="--altura: 58%"></div>
-                  <div class="grafico__barra" style="--altura: 51%"></div>
-                  <div class="grafico__barra" style="--altura: 73%"></div>
-                  <div class="grafico__barra" style="--altura: 66%"></div>
-                  <div class="grafico__barra" style="--altura: 88%"></div>
-                  <div class="grafico__barra" style="--altura: 79%"></div>
-                  <div class="grafico__barra grafico__barra--activa" style="--altura: 96%"></div>
+                  <div class="grafico__barra"></div>
+                  <div class="grafico__barra"></div>
+                  <div class="grafico__barra"></div>
+                  <div class="grafico__barra"></div>
+                  <div class="grafico__barra"></div>
+                  <div class="grafico__barra"></div>
+                  <div class="grafico__barra"></div>
+                  <div class="grafico__barra grafico__barra--activa"></div>
                 </div>
-                <div class="grafico__pie">
-                  <span>Sem 1</span><span>Sem 4</span>
-                </div>
+                <div class="grafico__pie"><span>Sem 1</span><span>Sem 4</span></div>
               </div>
             </div>
           </div>
@@ -91,8 +96,8 @@
             <p class="antetitulo">Por qué Cauce</p>
             <h2>Tres problemas que resolvemos el primer mes</h2>
             <p class="entradilla">
-              No vendemos un lienzo en blanco. Llegamos con los indicadores del sector ya
-              modelados y los ajustamos a cómo trabaja tu equipo.
+              No vendemos un lienzo en blanco. Llegamos con los indicadores del sector ya modelados
+              y los ajustamos a cómo trabaja tu equipo.
             </p>
           </header>
 
@@ -105,8 +110,8 @@
               </div>
               <h3>Una sola fuente de verdad</h3>
               <p>
-                Conectores para ERP, CRM, almacén y hojas de cálculo. Los datos se unifican con
-                el mismo criterio, así que ventas y operaciones dejan de discutir sobre las cifras.
+                Conectores para ERP, CRM, almacén y hojas de cálculo. Los datos se unifican con el
+                mismo criterio, así que ventas y operaciones dejan de discutir sobre las cifras.
               </p>
             </article>
 
@@ -119,7 +124,7 @@
               </div>
               <h3>Alertas que llegan a tiempo</h3>
               <p>
-                Umbrales por proceso y aviso en Slack o correo cuando algo se desvia. El turno de
+                Umbrales por proceso y aviso en Slack o correo cuando algo se desvía. El turno de
                 noche se entera del problema sin esperar al informe de la mañana.
               </p>
             </article>
@@ -143,7 +148,7 @@
       <section class="seccion seccion--alterna">
         <div class="contenedor">
           <header class="seccion__cabecera" data-revelar>
-            <p class="antetitulo">Como funciona</p>
+            <p class="antetitulo">Cómo funciona</p>
             <h2>De la primera llamada al primer panel</h2>
           </header>
 
@@ -156,12 +161,16 @@
             <li class="paso" data-revelar>
               <span class="paso__numero">2</span>
               <h3>Conexión</h3>
-              <p>Enchufamos tus sistemas. Si algo no tiene API, lo resolvemos con carga programada.</p>
+              <p>
+                Enchufamos tus sistemas. Si algo no tiene API, lo resolvemos con carga programada.
+              </p>
             </li>
             <li class="paso" data-revelar>
               <span class="paso__numero">3</span>
               <h3>Modelado</h3>
-              <p>Definimos indicadores con tu equipo y los dejamos documentados en lenguaje claro.</p>
+              <p>
+                Definimos indicadores con tu equipo y los dejamos documentados en lenguaje claro.
+              </p>
             </li>
             <li class="paso" data-revelar>
               <span class="paso__numero">4</span>
@@ -217,7 +226,7 @@
         <div class="contenedor cta__interior" data-revelar>
           <div>
             <h2>Vemos tus datos en una llamada de 30 minutos</h2>
-            <p>Sin presentación generica: trabajamos sobre un proceso real tuyo.</p>
+            <p>Sin presentación genérica: trabajamos sobre un proceso real tuyo.</p>
           </div>
           <a class="boton boton--claro" href="{{base}}contacto.html">Reservar una demo</a>
         </div>

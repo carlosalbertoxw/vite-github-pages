@@ -25,9 +25,7 @@ export function iniciarPrecios() {
 
     notas.forEach((nota) => {
       nota.textContent =
-        periodo === 'anual'
-          ? 'Facturado anualmente · 20 % de descuento'
-          : 'Facturado mensualmente'
+        periodo === 'anual' ? 'Facturado anualmente · 20 % de descuento' : 'Facturado mensualmente'
     })
   }
 

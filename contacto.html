@@ -1,15 +1,19 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- include: head -->
     <title>Contacto — Cauce</title>
     <meta
       name="description"
       content="Formulario de contacto de demostración, datos de la oficina y preguntas frecuentes. Contenido ficticio."
     />
-    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="canonical" href="{{url}}" />
+    <meta property="og:title" content="Contacto — Cauce" />
+    <meta
+      property="og:description"
+      content="Formulario de contacto de demostración, datos de la oficina y preguntas frecuentes. Contenido ficticio."
+    />
+    <meta property="og:url" content="{{url}}" />
   </head>
   <body>
     <!-- include: header -->
@@ -32,9 +36,10 @@
               GitHub Pages sirve archivos estaticos: no hay servidor que reciba el POST.
               Este formulario valida y confirma en el navegador, a modo de demostración.
               Para recibir los mensajes de verdad, apunta el `action` a un servicio externo
-              (Formspree, Basin, Getform...) y quita el preventDefault de src/main.js.
+              (Formspree, Basin, Getform...), añade su dominio a form-action en la CSP de
+              plugins/csp.js y sigue los pasos de src/modules/formulario.js.
             -->
-            <form class="formulario" data-formulario novalidate data-revelar>
+            <form class="formulario" method="post" data-formulario novalidate data-revelar>
               <div class="campo">
                 <label for="nombre">Nombre y apellidos</label>
                 <input id="nombre" name="nombre" type="text" required autocomplete="name" />
@@ -118,7 +123,10 @@
                   Reserva una demo de 30 minutos sobre un proceso real tuyo. Sin presentación
                   genérica.
                 </p>
-                <a class="boton boton--primario boton--bloque boton--sm" href="{{base}}precios.html">
+                <a
+                  class="boton boton--primario boton--bloque boton--sm"
+                  href="{{base}}precios.html"
+                >
                   Ver planes
                 </a>
               </div>
@@ -159,8 +167,8 @@
             <details>
               <summary>¿Se puede exportar todo si dejamos de ser clientes?</summary>
               <p>
-                Sí, en cualquier momento y sin coste: datos, definiciones de indicadores e
-                histórico completo.
+                Sí, en cualquier momento y sin coste: datos, definiciones de indicadores e histórico
+                completo.
               </p>
             </details>
           </div>
