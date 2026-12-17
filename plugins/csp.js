@@ -22,10 +22,15 @@ const DIRECTIVAS = [
 export const hashDeScript = (contenido) =>
   `'sha256-${createHash('sha256').update(contenido).digest('base64')}'`
 
+// Cualquier <script>, en mayusculas o minusculas, con atributos y con espacios
+// en la etiqueta de cierre (</script >). Los que llevan src no son en linea.
+const SCRIPT = /<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi
+
 export function politicaPara(html) {
-  const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(([, codigo]) =>
-    hashDeScript(codigo),
+  const enLinea = [...html.matchAll(SCRIPT)].filter(
+    ([, atributos]) => !/\bsrc\s*=/i.test(atributos),
   )
+  const hashes = new Set(enLinea.map(([, , codigo]) => hashDeScript(codigo)))
   return [...DIRECTIVAS, ["script-src 'self'", ...hashes].join(' ')].join('; ')
 }
 

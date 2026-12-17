@@ -13,6 +13,22 @@ describe('csp', () => {
     expect(politica).toContain(`script-src 'self' ${hashEsperado}`)
   })
 
+  it('reconoce el script en linea con atributos, mayusculas o espacios en el cierre', () => {
+    for (const html of [
+      `<SCRIPT>${codigo}</SCRIPT>`,
+      `<script type="module">${codigo}</script >`,
+      `<script>${codigo}</script\n  data-x>`,
+    ]) {
+      expect(politicaPara(html)).toContain(hashEsperado)
+    }
+  })
+
+  it('no repite el hash de un script que aparece dos veces', () => {
+    const politica = politicaPara(`<script>${codigo}</script><script>${codigo}</script>`)
+
+    expect(politica.split(hashEsperado)).toHaveLength(2)
+  })
+
   it('no permite scripts en linea si no los hay', () => {
     const politica = politicaPara('<script type="module" src="/main.js"></script>')
 
